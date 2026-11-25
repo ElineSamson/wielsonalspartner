@@ -1,0 +1,358 @@
+<title>Wielson Partnership</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,300;0,400;0,600;0,700;1,700&display=swap">
+<style>
+/* Wielson website design system v1.0 (Castaar, okt 2026): black page, white text, one brand blue.
+   Layout: single column of sections, generous black space between them, one message per screen. */
+:root {
+  --color-bg-page: #000000;
+  --color-bg-surface: #1A1A1A;
+  --color-text-primary: #FFFFFF;
+  --color-text-muted: #B3B3B3;
+  --color-text-brand: #0084DD;
+  --color-bg-action: #0070BC;
+  --color-border-default: #666666;
+  --color-text-error: #FF5C5C;
+  --brand-30: rgba(0, 132, 221, 0.30);
+  --font: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-lg: 17px;
+  --motion-fast: 150ms ease-out;
+  --section-gap: 96px;
+  --margin: 20px;
+  color-scheme: dark;
+}
+@media (min-width: 768px)  { :root { --section-gap: 128px; --margin: 40px; } }
+@media (min-width: 1024px) { :root { --section-gap: 160px; --margin: 64px; } }
+@media (min-width: 1280px) { :root { --margin: 80px; } }
+
+* { box-sizing: border-box; }
+body {
+  background: var(--color-bg-page); color: var(--color-text-primary);
+  font-family: var(--font); font-weight: 300; font-size: 16px; line-height: 24px;
+  padding-left: max(var(--margin), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--margin), env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+.wrap { max-width: 1448px; margin: 0 auto; padding-block: 72px 48px; display: grid; gap: var(--section-gap); }
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: 0; text-wrap: balance; }
+h1 { font-size: 34px; line-height: 38px; color: var(--color-text-brand); }
+h1 .accent { display: block; font-style: italic; color: var(--color-text-primary); }
+h2 { font-size: 24px; line-height: 28px; color: var(--color-text-brand); }
+h3 { font-size: 18px; line-height: 26px; }
+@media (min-width: 768px) {
+  h1 { font-size: 50px; line-height: 52px; }
+  h2 { font-size: 29px; line-height: 32px; }
+  h3 { font-size: 19px; line-height: 30px; }
+}
+p { margin: 0; max-width: 600px; }
+.lead { font-size: 18px; line-height: 26px; }
+.label { font-size: 12px; line-height: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); }
+.muted { color: var(--color-text-muted); }
+section { display: grid; gap: 48px; }
+.intro { display: grid; gap: 24px; max-width: 600px; }
+button:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
+/* Hero with cropped check shape at 30% blue */
+.hero { position: relative; display: grid; gap: 32px; padding-block: 48px 0; }
+.hero > *:not(.check) { position: relative; max-width: 760px; }
+.check { position: absolute; right: -12%; top: -40px; width: 60%; max-width: 640px; height: auto; pointer-events: none; }
+@media (max-width: 767px) { .check { width: 90%; right: -35%; top: 0; } }
+
+/* Toen vs nu */
+.shift { display: grid; gap: 16px; }
+.row { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 768px) { .row { grid-template-columns: 160px 1fr; gap: 24px; align-items: center; } }
+.bar { display: flex; height: 42px; border-radius: 999px; overflow: hidden; min-width: 0; }
+.bar div { display: flex; align-items: center; padding-inline: 16px; font-size: 12px; font-weight: 600; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.seg-build { background: var(--color-bg-surface); color: var(--color-text-muted); }
+.seg-know { background: var(--color-bg-action); color: #FFFFFF; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 12px; line-height: 16px; color: var(--color-text-muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 8px; }
+
+/* Kenmerken */
+.features { display: grid; gap: 32px; }
+@media (min-width: 1024px) { .features { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+.feature { display: grid; gap: 8px; align-content: start; }
+.feature h3::before { content: "_"; color: var(--color-text-brand); }
+.feature p { color: var(--color-text-muted); }
+
+/* Formules: bouwsteen style */
+.plans { display: grid; gap: 32px; }
+@media (min-width: 1024px) { .plans { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+.plan { background: var(--color-bg-surface); border-radius: var(--radius-lg); padding: 32px; display: grid; gap: 24px; align-content: start; }
+.plan-top { display: flex; align-items: flex-end; gap: 16px; }
+.num { font-size: 72px; line-height: 80px; font-weight: 700; color: var(--color-text-brand); opacity: 0.5; }
+@media (min-width: 768px) { .num { font-size: 117px; line-height: 136px; } }
+.plan-top h3 { padding-bottom: 16px; }
+.facts { display: grid; margin: 0; }
+.facts div { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--color-border-default); padding-block: 12px; }
+.facts dt { color: var(--color-text-muted); }
+.facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.plan p { color: var(--color-text-muted); }
+
+/* Simulator */
+.sim { background: var(--color-bg-surface); border-radius: var(--radius-lg); padding: 32px; display: grid; gap: 32px; }
+@media (max-width: 767px) { .sim, .plan { padding: 24px; } }
+.sim-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+.tabs { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.tabs button { font: 600 12px/16px var(--font); text-transform: uppercase; min-height: 32px; padding: 8px 16px; border-radius: 999px; cursor: pointer; background: transparent; color: var(--color-text-primary); border: 1px solid var(--color-border-default); transition: background var(--motion-fast), border-color var(--motion-fast); }
+.tabs button:hover { border-color: var(--color-text-brand); }
+.tabs button[aria-pressed="true"] { background: var(--color-bg-action); border-color: var(--color-bg-action); }
+.textlink { font: 600 12px/16px var(--font); text-transform: uppercase; background: none; border: 0; color: var(--color-text-brand); cursor: pointer; padding: 8px 0; }
+.textlink:hover { text-decoration: underline; color: var(--color-text-primary); }
+.chart-scroll { overflow-x: auto; }
+.months { display: grid; grid-template-columns: repeat(12, minmax(44px, 1fr)); gap: 8px; min-width: 600px; }
+.mcol { display: grid; gap: 8px; justify-items: center; }
+.stack { display: flex; flex-direction: column-reverse; gap: 4px; height: 284px; width: 100%; align-items: center; }
+.stack span { width: 100%; max-width: 32px; height: 24px; border-radius: 4px; flex: none; }
+.s-used { background: var(--color-text-brand); }
+.s-carry { border: 2px solid var(--color-text-primary); }
+.s-lost { border: 2px dashed var(--color-text-error); position: relative; }
+.s-lost::after { content: "×"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-text-error); font-weight: 700; font-size: 14px; line-height: 1; }
+.mname { font-size: 12px; line-height: 16px; font-weight: 600; text-transform: uppercase; color: var(--color-text-muted); }
+.step { display: flex; align-items: center; gap: 2px; }
+.step button { width: 24px; height: 24px; border-radius: 999px; border: 1px solid var(--color-border-default); background: transparent; color: var(--color-text-primary); font: 600 14px/1 var(--font); cursor: pointer; padding: 0; }
+.step button:hover { border-color: var(--color-text-brand); }
+.step output { font-size: 12px; font-weight: 600; min-width: 16px; text-align: center; font-variant-numeric: tabular-nums; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+@media (min-width: 768px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { display: grid; gap: 4px; }
+.stat b { font-size: 29px; line-height: 32px; font-weight: 700; color: var(--color-text-brand); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 14px; line-height: 18px; color: var(--color-text-muted); }
+
+/* Vertrouwen: foto */
+.duo { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 1024px) { .duo { grid-template-columns: 5fr 6fr; } }
+.duo-text { display: grid; gap: 24px; min-width: 0; }
+.duo ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.duo li { display: flex; gap: 12px; }
+.duo li svg { flex: none; margin-top: 2px; }
+.photo { margin: 0; display: grid; gap: 12px; width: 100%; max-width: 300px; justify-self: start; }
+@media (min-width: 1024px) { .photo { justify-self: center; } }
+.photo img { width: 100%; max-width: 100%; height: auto; border-radius: var(--radius-lg); display: block; filter: grayscale(1); }
+.photo figcaption { font-size: 12px; line-height: 16px; color: var(--color-text-muted); }
+
+.closing { display: grid; gap: 24px; padding-block: 0 48px; }
+footer { border-top: 1px solid var(--color-border-default); padding-block: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 11px; line-height: 16px; color: var(--color-text-muted); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap" lang="nl">
+
+  <header class="hero">
+    <svg class="check" viewBox="0 0 400 300" aria-hidden="true"><path d="M30 160 L140 260 L370 30" fill="none" stroke="var(--brand-30)" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="label">Maandelijks partnerschap</div>
+    <h1>Software op maat is vandaag betaalbaar. <span class="accent">Een partner die je bedrijf kent, maakt het verschil.</span></h1>
+    <p class="lead">Wij bouwen en onderhouden de tools achter je administratie: Notion-werkruimtes, automatisaties en apps op maat. Met een maandelijks partnerschap krijg je elke maand een vast aantal dagen van ons.</p>
+  </header>
+
+  <section>
+    <div class="intro">
+      <h2>Bouwen werd goedkoper. Je bedrijf begrijpen niet.</h2>
+      <p class="lead">Vroeger ging het grootste deel van een softwarebudget naar code schrijven. Vandaag nemen beproefde tools en AI daar een groot deel van over. Wat overblijft, vraagt tijd: weten hoe jouw bedrijf werkt.</p>
+    </div>
+
+    <div class="shift" role="img" aria-label="Indicatieve vergelijking van hoe een softwarebudget besteed wordt, vroeger en nu">
+      <div class="row">
+        <div><h3>Vroeger</h3><div class="muted">Klassiek maatwerk</div></div>
+        <div class="bar"><div class="seg-build" style="flex: 80">Code schrijven</div><div class="seg-know" style="flex: 20">Jouw werking</div></div>
+      </div>
+      <div class="row">
+        <div><h3>Nu</h3><div class="muted">Met Wielson</div></div>
+        <div class="bar" style="width: 45%; min-width: 220px;"><div class="seg-build" style="flex: 30">Code</div><div class="seg-know" style="flex: 70">Jouw werking</div></div>
+      </div>
+      <div class="legend">
+        <span><i style="background: var(--color-bg-surface); border: 1px solid var(--color-border-default)"></i>Bouwen</span>
+        <span><i style="background: var(--color-bg-action)"></i>Je werking begrijpen</span>      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature"><h3>Bewezen bouwstenen</h3><p>Notion, Make en low-codeplatformen doen wat vroeger maanden ontwikkeling vroeg.</p></div>
+      <div class="feature"><h3>Ontwikkeling met AI</h3><p>Code op maat, waar nodig, schrijven en testen we in een fractie van de tijd.</p></div>
+      <div class="feature"><h3>Kleine, vaste stappen</h3><p>Je tools worden elke maand beter, op basis van hoe je team ze echt gebruikt.</p></div>
+    </div>
+  </section>
+
+  <section id="formules">
+    <div class="intro">
+      <h2>Drie formules. Ongebruikte dagen schuiven door.</h2>
+      <p class="lead">Rustige maand? Je dagen schuiven door naar de volgende maand. Zo heb je ze klaar wanneer er een groter project aankomt.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan">
+        <div class="plan-top"><span class="num">1_</span><h3>1 dag per maand</h3></div>
+        <dl class="facts">
+          <div><dt>Doorschuiven</dt><dd>tot 6 maanden</dd></div>
+          <div><dt>Max. opgespaard</dt><dd>6 dagen</dd></div>
+          <div><dt>Max. in één maand</dt><dd>7 dagen</dd></div>
+        </dl>
+        <p>Voor vast onderhoud, kleine verbeteringen en een vast aanspreekpunt.</p>
+      </article>
+      <article class="plan">
+        <div class="plan-top"><span class="num">2_</span><h3>2 dagen per maand</h3></div>
+        <dl class="facts">
+          <div><dt>Doorschuiven</dt><dd>tot 4 maanden</dd></div>
+          <div><dt>Max. opgespaard</dt><dd>8 dagen</dd></div>
+          <div><dt>Max. in één maand</dt><dd>10 dagen</dd></div>
+        </dl>
+        <p>Voor groeiende bedrijven die geregeld nieuwe automatisaties en tools nodig hebben.</p>
+      </article>
+      <article class="plan">
+        <div class="plan-top"><span class="num">3_</span><h3>3 dagen per maand</h3></div>
+        <dl class="facts">
+          <div><dt>Doorschuiven</dt><dd>tot 2 maanden</dd></div>
+          <div><dt>Max. opgespaard</dt><dd>6 dagen</dd></div>
+          <div><dt>Max. in één maand</dt><dd>9 dagen</dd></div>
+        </dl>
+        <p>Voor bedrijven waar software deel uitmaakt van de dagelijkse werking.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="intro">
+      <h2>Hoe bouwen je dagen zich op over een jaar?</h2>
+      <p class="lead">Kies een formule en pas het aantal gebruikte dagen per maand aan. Het voorbeeld toont een paar rustige maanden, gevolgd door een groter project.</p>
+    </div>
+
+    <div class="sim">
+      <div class="sim-top">
+        <div class="tabs" role="group" aria-label="Kies een formule">
+          <button type="button" id="p1" data-plan="1" aria-pressed="false">1 dag</button>
+          <button type="button" id="p2" data-plan="2" aria-pressed="true">2 dagen</button>
+          <button type="button" id="p3" data-plan="3" aria-pressed="false">3 dagen</button>
+        </div>
+        <button type="button" class="textlink" id="reset">Herstel voorbeeld</button>
+      </div>
+
+      <div class="chart-scroll">
+        <div class="months" id="months"></div>
+      </div>
+
+      <div class="legend">
+        <span><i style="background: var(--color-text-brand)"></i>Dag gebruikt</span>
+        <span><i style="border: 2px solid var(--color-text-primary)"></i>Niet gebruikt, schuift door</span>
+        <span><i style="border: 2px dashed var(--color-text-error)"></i>Boven de limiet</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="sUsed">0</b><span>dagen gebruikt dit jaar</span></div>
+        <div class="stat"><b id="sPeak">0</b><span>dagen in je drukste maand</span></div>
+        <div class="stat"><b id="sBank">0</b><span>dagen opgespaard op het jaareinde</span></div>
+        <div class="stat"><b id="sLost">0</b><span>dagen boven de limiet</span></div>
+      </div>
+      <p class="muted" id="simNote"></p>
+    </div>
+  </section>
+
+  <section class="duo">
+    <div class="duo-text">
+      <h2>Waarom een partner voor de lange termijn?</h2>
+      <p class="lead">Wielson, dat zijn wij met z'n tweeën. We blijven bewust klein, zodat we enkel zoveel partnerschappen aangaan als we goed kunnen opvolgen.</p>
+      <ul>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="var(--color-text-brand)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Je legt je bedrijf één keer uit. Daarna gaat elke dag rechtstreeks naar het werk.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="var(--color-text-brand)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Eén vast bedrag per maand, zonder nieuwe offerte voor elke aanpassing.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="var(--color-text-brand)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Je spreekt altijd met de mensen die je tools bouwen.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="var(--color-text-brand)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Je dagen staan elke maand voor jou gereserveerd.</span></li>
+      </ul>
+    </div>
+    <figure class="photo">
+      <img src="wielson-team.jpg" alt="Eline Samson en Emiel Vandewiele op een trap" width="1333" height="2000">
+      <figcaption>Eline Samson en Emiel Vandewiele</figcaption>
+    </figure>
+  </section>
+
+  <section class="closing">
+    <h2>Klaar voor een samenwerking op lange termijn?</h2>
+    <p class="lead">We bekijken graag samen welke formule het best bij je bedrijf past.</p>
+  </section>
+
+  <footer>
+    <span>© 2026 Wielson BV</span>
+    <span>wielson.be</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var PLANS = {
+    1: { days: 1, months: 6, example: [0,0,0,0,0,6,1,1,0,0,0,4] },
+    2: { days: 2, months: 4, example: [1,0,0,7,2,2,0,0,0,0,6,2] },
+    3: { days: 3, months: 2, example: [3,0,0,9,3,2,3,0,0,6,3,3] }
+  };
+  var NAMES = ["Jan","Feb","Mrt","Apr","Mei","Jun","Jul","Aug","Sep","Okt","Nov","Dec"];
+  var plan = 2;
+  var usage = PLANS[plan].example.slice();
+  var monthsEl = document.getElementById("months");
+
+  function d(n) { return n + (n === 1 ? " dag" : " dagen"); }
+
+  function compute() {
+    var p = PLANS[plan], cap = p.days * p.months, bank = 0, out = [];
+    for (var i = 0; i < 12; i++) {
+      var avail = bank + p.days;
+      var used = Math.min(usage[i], avail);
+      usage[i] = used;
+      var rest = avail - used;
+      var carry = Math.min(rest, cap);
+      out.push({ avail: avail, used: used, carry: carry, lost: rest - carry });
+      bank = carry;
+    }
+    return out;
+  }
+
+  function tile(cls) { var s = document.createElement("span"); s.className = cls; return s; }
+
+  function render() {
+    var p = PLANS[plan], rows = compute();
+    monthsEl.innerHTML = "";
+    var totUsed = 0, peak = 0, lost = 0;
+    rows.forEach(function (r, i) {
+      totUsed += r.used; peak = Math.max(peak, r.used); lost += r.lost;
+      var col = document.createElement("div");
+      col.className = "mcol";
+      var stack = document.createElement("div");
+      stack.className = "stack";
+      stack.setAttribute("aria-label", NAMES[i] + ": " + r.used + " gebruikt, " + r.carry + " schuift door" + (r.lost ? ", " + r.lost + " boven de limiet" : ""));
+      var k;
+      for (k = 0; k < r.used; k++) stack.appendChild(tile("s-used"));
+      for (k = 0; k < r.carry; k++) stack.appendChild(tile("s-carry"));
+      for (k = 0; k < r.lost; k++) stack.appendChild(tile("s-lost"));
+      var name = document.createElement("div");
+      name.className = "mname"; name.textContent = NAMES[i];
+      var step = document.createElement("div");
+      step.className = "step";
+      step.innerHTML = '<button type="button" id="m' + i + 'd" aria-label="Eén dag minder in ' + NAMES[i] + '">−</button><output>' + r.used + '</output><button type="button" id="m' + i + 'u" aria-label="Eén dag meer in ' + NAMES[i] + '">+</button>';
+      step.children[0].onclick = function () { if (usage[i] > 0) { usage[i]--; render(); } };
+      step.children[2].onclick = function () { if (usage[i] < r.avail) { usage[i]++; render(); } };
+      col.appendChild(stack); col.appendChild(name); col.appendChild(step);
+      monthsEl.appendChild(col);
+    });
+    document.getElementById("sUsed").textContent = totUsed;
+    document.getElementById("sPeak").textContent = peak;
+    document.getElementById("sBank").textContent = rows[11].carry;
+    document.getElementById("sLost").textContent = lost;
+    var factor = (peak / p.days).toFixed(1).replace(".0", "").replace(".", ",");
+    document.getElementById("simNote").textContent =
+      "Met " + d(p.days) + " per maand kan je tot " + d(p.days * p.months) + " opsparen (" + p.months + " maanden). " +
+      "In je drukste maand gebruikte je " + d(peak) +
+      (peak > p.days ? ", " + factor + "× je maandelijkse aantal." : ", binnen je maandelijkse aantal.");
+  }
+
+  document.querySelectorAll(".tabs button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      plan = Number(b.dataset.plan);
+      usage = PLANS[plan].example.slice();
+      document.querySelectorAll(".tabs button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      render();
+    });
+  });
+  document.getElementById("reset").addEventListener("click", function () { usage = PLANS[plan].example.slice(); render(); });
+  render();
+})();
+</script>
